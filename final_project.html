@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Franzine Zael Yahaa T Arceo - Portfolio</title>
+    <!-- Google Fonts for Clean Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Social and Utility Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fbfbfd;
+            color: #333333;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Glowing Backgrounds */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(168, 150, 255, 0.15) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            top: 800px;
+            left: 0;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 220, 150, 0.12) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #0084ff;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 132, 255, 0.3);
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #006cd2;
+            transform: translateY(-2px);
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            background-color: #32333d;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ffffff;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .logo-avatar {
+            width: 36px;
+            height: 36px;
+            background-color: #0084ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #cccccc;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffffff;
+        }
+
+        .nav-links .btn-nav {
+            background-color: #0084ff;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .nav-links .btn-nav:hover {
+            background-color: #006cd2;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 100px 0;
+            display: flex;
+            align-items: center;
+            min-height: calc(100vh - 70px);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            color: #0f223d;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .hero-text p {
+            color: #666666;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-image-wrapper {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            object-fit: cover;
+        }
+
+        /* --- ABOUT ME SECTION --- */
+        .about {
+            padding: 100px 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #ffffff 100%);
+        }
+
+        .about-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 60px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.03);
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .about-img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .social-bar {
+            display: flex;
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            gap: 5px;
+        }
+
+        .social-bar a {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            color: #0084ff;
+            font-size: 1rem;
+        }
+
+        .social-bar a.active-link {
+            background-color: #0084ff;
+            color: #ffffff;
+        }
+
+        .about-right h2 {
+            font-size: 2rem;
+            color: #0f223d;
+            margin-bottom: 20px;
+        }
+
+        .about-right p {
+            color: #555555;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* --- SKILLS SECTION --- */
+        .skills {
+            padding: 100px 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .skills-left h2 {
+            font-size: 2.5rem;
+            color: #0f223d;
+            margin-bottom: 20px;
+        }
+
+        .skills-left p {
+            color: #666666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .skills-right-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: transparent;
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        /* Card Highlight styling matched to image_584d60.png */
+        .skill-card.highlighted {
+            background: #ffffff;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            font-size: 1.1rem;
+            color: #0f223d;
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            color: #777777;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        .portfolio {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .portfolio h2 {
+            font-size: 2.5rem;
+            color: #0f223d;
+            margin-bottom: 50px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 25px;
+        }
+
+        /* Alternating row layout spans to match mockup spacing */
+        .portfolio-card:nth-child(1), .portfolio-card:nth-child(2) {
+            grid-column: span 3;
+        }
+        .portfolio-card:nth-child(3), .portfolio-card:nth-child(4), .portfolio-card:nth-child(5) {
+            grid-column: span 2;
+        }
+
+        .portfolio-card {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .portfolio-action {
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #0084ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services {
+            padding: 100px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: flex-start;
+        }
+
+        .services-left h2 {
+            font-size: 2.5rem;
+            color: #0f223d;
+            margin-bottom: 20px;
+        }
+
+        .services-left p {
+            color: #333333;
+            font-weight: 600;
+            font-size: 1rem;
+            line-net: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .service-item {
+            background: transparent;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .service-item.highlighted {
+            background: #ffffff;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+        }
+
+        .service-item h3 {
+            font-size: 1.2rem;
+            color: #0f223d;
+            margin-bottom: 10px;
+        }
+
+        .service-item p {
+            color: #666666;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        /* --- CONTACT & FOOTER --- */
+        .contact-section {
+            padding: 60px 0 100px 0;
+        }
+
+        .contact-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 60px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.02);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        .contact-info h2 {
+            font-size: 2.2rem;
+            color: #0f223d;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: transparent;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .info-card.highlighted {
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        }
+
+        .info-icon-box {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            background-color: #f3f4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0084ff;
+        }
+
+        .info-details span {
+            font-size: 0.8rem;
+            color: #888888;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .info-details p {
+            font-size: 0.95rem;
+            color: #333333;
+            font-weight: 600;
+        }
+
+        /* Form styling */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 0;
+            border: none;
+            border-bottom: 1px solid #e0e0e0;
+            background: transparent;
+            font-size: 0.95rem;
+            color: #333333;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-bottom-color: #0084ff;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #2b3240;
+            color: #ffffff;
+            padding: 30px 0;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #a347ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: #b0b5c0;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: #b0b5c0;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .hero-grid, .about-card, .skills-grid, .services-grid, .contact-box {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .portfolio-card:nth-child(1), .portfolio-card:nth-child(2),
+            .portfolio-card:nth-child(3), .portfolio-card:nth-child(4), .portfolio-card:nth-child(5) {
+                grid-column: span 2;
+            }
+        }
+    </style>
+</head>
+<body>
+
+  
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-avatar">A</div>
+                <span>Arceo</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skill</a>
+                <a href="#portfolio">Projects</a>
+                <a href="#services">Services</a>
+                <a href="#contact" class="btn-nav">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (Reference: image_584ca7.png Content Layout) -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Hello, I’m<br>Franzine Zael<br>Yahaa T Arceo</h1>
+                <p>I am a BSIT student from the Philippines who is passionate about web development and design. I create simple and responsive websites using HTML, CSS, JavaScript, and Python. I am eager to gain more experience and improve my skills in building creative and user-friendly web applications.</p>
+                <a href="#contact" class="btn-primary">Say Hello!</a>
+            </div>
+            <div class="hero-image-wrapper">
+                <!-- Using specified image name verbatim as requested -->
+                <img src="c:\Users\Arceo\OneDrive\Documents\project\final project\u\picture\A.jpg" alt="Franzine Zael" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT ME SECTION (Reference: image_584d03.png) -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-card">
+                <div class="about-left">
+                    <img src="picture\A.jpg" alt="Franzine Portfolio Pic" class="about-img">
+                    <div class="social-bar">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-solid fa-basketball"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="active-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-behance"></i></a>
+                    </div>
+                </div>
+                <div class="about-right">
+                    <h2>About me</h2>
+                    <p><strong>I am BSIT Students</strong> at National University Clark with experience in web design, basic game development, and Python programming. I create simple and responsive websites using HTML, CSS, and basic JavaScript.</p>
+                    <p>I also enjoy learning new technologies and improving my coding and problem-solving skills through projects and hands-on activities. I am passionate about building creative and functional digital solutions while gaining more experience in the field of Information Technology.</p>
+                    <a href="#portfolio" class="btn-primary">My Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION (Reference: image_584d60.png) -->
+    <section id="skills" class="skills">
+        <div class="container skills-grid">
+            <div class="skills-left">
+                <h2>Skill</h2>
+                <p>I have experience in web design using HTML and CSS. I create simple and responsive website layouts with clean and user-friendly designs. I also have basic knowledge of JavaScript for adding interactive features to web pages. In addition, I have experience in Python programming and creating simple programs and applications. I also explored basic game development, where I learned how to design simple game mechanics and interactive features. Through my projects and activities, I improved my problem-solving, coding, and creative development skills.</p>
+            </div>
+            <div class="skills-right-grid">
+                <!-- Card 1 (Highlighted card context) -->
+                <div class="skill-card highlighted">
+                    <img src="c:\Users\Arceo\OneDrive\Documents\project\final project\u\picture\images.png" alt="HTML Icon" class="skill-icon">
+                    <h3>1. HTML</h3>
+                    <p>HTML. I use it to build the structure of web pages, including headings, text, images, links, forms, and layouts.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="skill-card">
+                    <img src="c:\Users\Arceo\OneDrive\Documents\project\final project\u\picture\Python-logo-notext.svg (1).png" alt="Python Icon" class="skill-icon">
+                    <h3>2. PYTHON</h3>
+                    <p>I use it to create simple programs, solve basic problems, and build small applications while improving my logic and programming skills.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="skill-card">
+                    <img src="c:\Users\Arceo\OneDrive\Documents\project\final project\u\picture\00.jpg" alt="CSS Icon" class="skill-icon">
+                    <h3>3. CSS</h3>
+                    <p>style web pages by controlling colors, layouts, fonts, spacing, and overall design to make websites more visually appealing and user-friendly.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="skill-card">
+                    <img src="c:\Users\Arceo\OneDrive\Documents\project\final project\u\picture\img_js.png" alt="JavaScript Icon" class="skill-icon">
+                    <h3>4. JavaScript</h3>
+                    <p>I have experience in JavaScript. I use it to add interactivity to websites, such as buttons, form validation, and simple dynamic features to improve user experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION  -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2>Portfolio</h2>
+            <div class="portfolio-grid">
+                <!-- Row 1 Items -->
+                <div class="portfolio-card">
+                    <img src="c:\Users\Arceo\OneDrive\Documents\project\final project\u\picture\l.png" alt="Library MAN" class="portfolio-img">
+                    <div class="portfolio-action">Campus Map<i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+                <div class="portfolio-card">
+                    <img src="c:\Users\Arceo\OneDrive\Documents\project\final project\u\picture\project1.png" alt="Food Project" class="portfolio-img">
+                    <div class="portfolio-action">Library Management<i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+                <!-- Row 2 Items -->
+                <div class="portfolio-card">
+                    <img src="c:\Users\Arceo\OneDrive\Documents\project\final project\u\picture\lost & found app.jpg" alt="Attendance System" class="portfolio-img">
+                    <div class="portfolio-action">Lost and Found</div>
+                </div>
+                <div class="portfolio-card">
+                    <img src="c:\Users\Arceo\OneDrive\Documents\project\final project\u\picture\pet shop.png" alt="Profile Layout" class="portfolio-img">
+                    <div class="portfolio-action">Pet shop management<i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+                <div class="portfolio-card">
+                    <img src="c:\Users\Arceo\OneDrive\Documents\project\final project\u\picture\Attendance Management System.png" alt="Car for Rent" class="portfolio-img">
+                    <div class="portfolio-action">attendance management <i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION  -->
+    <section id="services" class="services">
+        <div class="container services-grid">
+            <div class="services-left">
+                <h2>Service</h2>
+                <p>I create simple and responsive websites using HTML, CSS, JavaScript, and Python. I also design user-friendly interfaces, build basic web applications, and explore simple game development projects while improving my coding and problem-solving skills.</p>
+                <a href="#contact" class="btn-primary">Say Hello!</a>
+            </div>
+            <div class="services-list">
+                <div class="service-item highlighted">
+                    <h3>User Experience (UX)</h3>
+                    <p>ocuses on how users feel when using a website or application. It involves creating designs that are simple, easy to use, organized, and user-friendly to give users a smooth and satisfying experience.</p>
+                </div>
+                <div class="service-item">
+                    <h3>User Interface (UI)</h3>
+                    <p>the visual layout and design of a website or application that users interact with. It includes buttons, menus, forms, colors, and other elements that help users navigate and use the system easily.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Web Development</h3>
+                    <p>the process of creating and maintaining websites or web applications using programming languages such as HTML, CSS, JavaScript, and Python. It focuses on building functional, responsive, and user-friendly websites.ly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION  -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-box">
+                <div class="contact-info">
+                    <h2>Let’s discuss your Project</h2>
+                    
+                    <div class="info-card highlighted">
+                        <div class="info-icon-box"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="info-details">
+                            <span>Address:</span>
+                            <p>Concepcion,Tarlac</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon-box"><i class="fa-regular fa-envelope"></i></div>
+                        <div class="info-details">
+                            <span>My Email:</span>
+                            <p>arceoft@students@.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon-box"><i class="fa-solid fa-phone"></i></div>
+                        <div class="info-details">
+                            <span>Call Me Now:</span>
+                            <p>00-1234 00000</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" action="#" method="POST">
+                    <div class="form-group">
+                        <input type="text" placeholder="Name*" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email*" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Location">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" placeholder="Budget*">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Subject*">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Message*" rows="3" required></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn-primary">Submit <i class="fa-regular fa-paper-plane"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION (Reference: image_58515e.png Bottom Footer) -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-logo">
+                <div class="footer-avatar">A</div>
+                <span>Arceo</span>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#">Process</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#">Blog</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="copyright">
+                Copyright © 2023.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
